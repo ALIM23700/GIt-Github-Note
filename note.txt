@@ -59,6 +59,10 @@ The main branch (formerly called master) is the default and most important branc
 It represents the production-ready state of our project. The code here should always be stable and bug-free.
 Developers create "Feature Branches" to work on new code and only merge them into main once the work is tested and complete.
 
+## merge conflict
+Merge Conflict: Occurs when Git can't decide between two different changes on the same line of a file.
+How to Fix: Manually edit the file to remove markers (<<<<, ====, >>>>), then git add and git commit to finish.
+
 ###Remote (GitHub) Connection
 git push -u origin main:Uploads your main branch to GitHub for the first time.
 Note: The -u (upstream) flag "links" our local main to the remote main, so next time we can just type git push.
