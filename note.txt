@@ -1,0 +1,85 @@
+Git and Github Note:
+Md.Abdul Alim
+Deparment of CSE
+Pabna University Of Science And Tecnology.
+
+what is git?
+Git is a distributed version control system that tracks changes in your source code during software development.
+
+what is github?
+GitHub is a cloud-based hosting service for Git repositories.
+
+Main Idea:
+Working Directory--------Stage------Local Repositary--------Remote Repositary
+
+
+##GitBash Command:
+make directory: mkdir (folder name).  (example: mkdir GitAndGithub)
+go to directory:cd (folder name). (expample:cd GitAndGithub)
+make file:touch (filename). (ex:touch note.txt)
+
+##Git Initialization:
+git init
+
+##see git changes:
+git status
+
+Moving to Stage (Staging Commands):
+git add note.txt: Stages one specific file.
+git add .: Stages everything in the current folder (new, modified, and deleted files). Most commonly used.
+git add -A or git add --all: Stages every change in the entire repository, no matter which folder you are in.
+git add *: Stages all files but ignores deleted files and some hidden system files.
+git add GitAndGithub/note.txt: Stages a file by specifying its exact path (useful if we are in a different folder).
+
+##Commit (Saving Changes)/Moving Stage to Local Repository
+git commit -m "message".(example: git commit -m "Added git staging notes")
+
+
+##Git reset
+
+git reset (Mixed): This is the default. Deletes the Commit and Unstages the files.
+git reset --hard: Deletes everything (Commit, Staging, and Working Directory).
+git reset HEAD~:To undo the last commit while keeping the changes in my files.
+
+##Removing Files & Folders
+git rm filename.txt:Deletes the file from both  local folder and the Git index (Stage).
+git rm --cached filename.txt:Removes the file from the Git Repository (Tracking) but keeps it in my local folder.
+git rm -f filename.txt (Force Remove):Forcibly deletes the file from both your local folder and the Git index (Stage).
+
+##Git Branching
+
+git branch:Lists all branches in your repository.
+git branch <branch-name>Creates a new branch but does not switch to it.Example: git branch devlopment
+git checkout <branch-name>:Switches from your current branch to the specified branch.
+git checkout -b <branch-name>:Creates and switches to the new branch in one single command.
+git branch -d <name>:Deletes the specified branch.
+git merge <branch-name>:Combines the work from the specified branch into your current branch.
+
+The main branch (formerly called master) is the default and most important branch in any Git repository.
+It represents the production-ready state of our project. The code here should always be stable and bug-free.
+Developers create "Feature Branches" to work on new code and only merge them into main once the work is tested and complete.
+
+###Remote (GitHub) Connection
+git push -u origin main:Uploads your main branch to GitHub for the first time.
+Note: The -u (upstream) flag "links" our local main to the remote main, so next time we can just type git push.
+
+git push : Uploads all committed changes to the connected remote branch. Use this for daily updates after your first push.
+
+git push origin <branch-name>:Pushes a specific feature branch to GitHub instead of the main branch.
+
+
+###Summary Workflow (Local to GitHub)
+git add . (Stage)
+
+git commit -m "Message" (Save locally)
+
+git push (Upload to GitHub)
+
+##Git Pull And Fetch
+git fetch:Downloads the latest changes from the remote repository (GitHub) but does not merge them into your local files.
+git pull:Downloads the changes and immediately merges them into your current local branch.
+git pull = git fetch + git merge.
+
+
+
+
